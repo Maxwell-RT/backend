@@ -41,13 +41,13 @@ public class UsuarioService {
         if(usuario.getCorreo() == null || usuario.getCorreo().trim().isEmpty())
             throw new IllegalArgumentException("El correo no puede ser nulo");
         //Debe tener contraseña
-        if(usuario.getContraseña()==null || usuario.getContraseña().trim().isEmpty())
+        if(usuario.getpassword()==null || usuario.getpassword().trim().isEmpty())
             throw new IllegalArgumentException("La contraseña no puede estar vacia");
         //debe tener rut
         if(usuario.getRut()==null || usuario.getRut().trim().isEmpty())
             throw new IllegalArgumentException("El rut no puede estar vacio");
         // la contraseña se guarda encriptada para que el login (BCrypt) funcione
-        usuario.setContraseña(passwordEncoder.encode(usuario.getContraseña()));
+        usuario.setpassword(passwordEncoder.encode(usuario.getpassword()));
         return usuarioRepository.save(usuario);
 
 }
@@ -62,8 +62,8 @@ public class UsuarioService {
         if(nuevaInfo.getCorreo() != null && !nuevaInfo.getCorreo().trim().isEmpty())
             usuario.setCorreo(nuevaInfo.getCorreo());
         //Y ahora a cambiar la contraseña
-        if(nuevaInfo.getContraseña() !=null && !nuevaInfo.getContraseña().trim().isEmpty())
-            usuario.setContraseña(passwordEncoder.encode(nuevaInfo.getContraseña()));
+        if(nuevaInfo.getpassword() !=null && !nuevaInfo.getpassword().trim().isEmpty())
+            usuario.setpassword(passwordEncoder.encode(nuevaInfo.getpassword()));
 
         return usuarioRepository.save(usuario);
     }

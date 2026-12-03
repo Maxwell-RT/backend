@@ -24,7 +24,7 @@ public class Usuario {
     @Column(nullable = false)
     private String nombres;
     private String correo;
-    private String contraseña;
+    private String password;
     private String rut;
 
     // ManyToMany: Le indica a JPA que esta relación es de muchos a muchos.
@@ -55,10 +55,10 @@ public class Usuario {
 
     }
 
-    public Usuario(String nombres, String correo, String contraseña, String rut) {
+    public Usuario(String nombres, String correo, String password, String rut) {
         this.nombres = nombres;
         this.correo = correo;
-        this.contraseña = contraseña;
+        this.password = password;
         this.rut = rut;
     }
 
@@ -78,12 +78,12 @@ public class Usuario {
         this.correo = correo;
     }
 
-    public String getContraseña() {
-        return contraseña;
+    public String getpassword() {
+        return password;
     }
 
-    public void setContraseña(String contraseña) {
-        this.contraseña = contraseña;
+    public void setpassword(String password) {
+        this.password = password;
     }
 
     public long getIdusuario() {

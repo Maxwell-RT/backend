@@ -28,6 +28,6 @@ public class CustomUserDetailsService implements UserDetailsService {
         List<SimpleGrantedAuthority> authorities = usuario.getRoles().stream()
                 .map(rol -> new SimpleGrantedAuthority(rol.getNombre()))
                 .toList();
-        return new User(usuario.getCorreo(), usuario.getContraseña(), authorities);
+        return new User(usuario.getCorreo(), usuario.getpassword(), authorities);
     }
 }
