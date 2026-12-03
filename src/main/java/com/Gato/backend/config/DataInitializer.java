@@ -1,35 +1,28 @@
 package com.Gato.backend.config; // <--- CAMBIAR por el paquete de tu proyecto
 
-
+import com.Gato.backend.model.Rol;
+import com.Gato.backend.repository.RolRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-import com.Gato.backend.model.Rol;
-import com.Gato.backend.repository.RolRepository;
-
+// [FASE 5] Descomentar estos 3 imports cuando Spring Security esté configurado
 import com.Gato.backend.model.Usuario;
 import com.Gato.backend.repository.UsuarioRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-
-//[FASE 5] Descomentar estos 3 imports cuando Spring Security esté configurado
 @Component
 public class DataInitializer implements CommandLineRunner {
 
-    
-
-    // //DataInitializer(PasswordEncoder passwordEncoder) {
-    //     this.passwordEncoder = passwordEncoder;
-    // }
+    private final RolRepository rolRepository;
 
     // [FASE 5] Descomentar estos 2 atributos
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
-    private final RolRepository rolRepository;
+
     // [FASE 1] Comentar este constructor al pasar a la Fase 5
-//     public DataInitializer(RolRepository rolRepository) {
-//     this.rolRepository = rolRepository;
-// } 
+    // public DataInitializer(RolRepository rolRepository) {
+    //     this.rolRepository = rolRepository;
+    // }
 
     // [FASE 5] Descomentar este constructor (y comentar el de arriba)
     
@@ -56,8 +49,8 @@ public class DataInitializer implements CommandLineRunner {
             Usuario admin = new Usuario(
                     "Administrador",
                     "admin@tuproyecto.cl",
-                    passwordEncoder.encode("admin123"),
-                    "11111111-1"
+                    "11111111-1",
+                    passwordEncoder.encode("admin123")
             );
             admin.getRoles().add(rolAdmin);
             usuarioRepository.save(admin);
