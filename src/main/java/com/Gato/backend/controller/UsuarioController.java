@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.Gato.backend.model.Usuario;
 import com.Gato.backend.service.UsuarioService;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/api/usuarios")

@@ -3,6 +3,7 @@ package com.Gato.backend.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.Gato.backend.model.Usuario;
@@ -12,6 +13,8 @@ import com.Gato.backend.repository.UsuarioRepository;
 public class UsuarioService {
     @Autowired
     private UsuarioRepository usuarioRepository;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     ///Listado de usuarios
     public List<Usuario> obtenerusuarios(){
@@ -43,6 +46,8 @@ public class UsuarioService {
         //debe tener rut
         if(usuario.getRut()==null || usuario.getRut().trim().isEmpty())
             throw new IllegalArgumentException("El rut no puede estar vacio");
+        // la contraseña se guarda encriptada para que el login (BCrypt) funcione
+        usuario.setContraseña(passwordEncoder.encode(usuario.getContraseña()));
         return usuarioRepository.save(usuario);
 
 }
@@ -58,9 +63,9 @@ public class UsuarioService {
             usuario.setCorreo(nuevaInfo.getCorreo());
         //Y ahora a cambiar la contraseña
         if(nuevaInfo.getContraseña() !=null && !nuevaInfo.getContraseña().trim().isEmpty())
-            usuario.setContraseña(nuevaInfo.getContraseña());
+            usuario.setContraseña(passwordEncoder.encode(nuevaInfo.getContraseña()));
 
-        return usuarioRepository.save(save(nuevaInfo));
+        return usuarioRepository.save(usuario);
     }
 
     

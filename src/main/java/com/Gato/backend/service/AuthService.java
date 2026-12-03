@@ -57,8 +57,8 @@ public class AuthService {
         Usuario usuario = new Usuario(
                 request.nombre(),
                 request.correo(),
-                request.rut(),
-                passwordEncoder.encode(request.password())
+                passwordEncoder.encode(request.password()),
+                request.rut()
         );
         usuario.getRoles().add(rolCliente);
 

@@ -37,7 +37,7 @@ public class ProductoService {
             throw new IllegalArgumentException("El nombre del producto no puede ser nulo o vacío");
 
         //debe tener un precio válido
-        if(producto.getPrecio() <= 0 || producto.getPrecio() == null)
+        if(producto.getPrecio() == null || producto.getPrecio() <= 0)
             throw new IllegalArgumentException("El precio del producto debe ser mayor a cero");
 
         if(producto.getUrlImagen() == null || producto.getUrlImagen().trim().isEmpty())
@@ -58,7 +58,7 @@ public class ProductoService {
             producto.setDescripcion(nuevosdatos.getDescripcion());
 
         //modificacion en precio
-        if(nuevosdatos.getPrecio() > 0f && nuevosdatos.getPrecio() != null)
+        if(nuevosdatos.getPrecio() != null && nuevosdatos.getPrecio() > 0f)
             producto.setPrecio(nuevosdatos.getPrecio());
 
 
