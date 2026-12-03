@@ -56,8 +56,8 @@ public class DataInitializer implements CommandLineRunner {
             Usuario admin = new Usuario(
                     "Administrador",
                     "admin@tuproyecto.cl",
-                    "11111111-1",
-                    passwordEncoder.encode("admin123")
+                    passwordEncoder.encode("admin123"),
+                    "11111111-1"
             );
             admin.getRoles().add(rolAdmin);
             usuarioRepository.save(admin);
