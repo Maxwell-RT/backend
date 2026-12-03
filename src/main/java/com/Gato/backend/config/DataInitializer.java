@@ -16,19 +16,23 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @Component
 public class DataInitializer implements CommandLineRunner {
 
-    private final RolRepository rolRepository;
+    
+
+    // //DataInitializer(PasswordEncoder passwordEncoder) {
+    //     this.passwordEncoder = passwordEncoder;
+    // }
 
     // [FASE 5] Descomentar estos 2 atributos
-    // private final UsuarioRepository usuarioRepository;
-    // private final PasswordEncoder passwordEncoder;
-
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final RolRepository rolRepository;
     // [FASE 1] Comentar este constructor al pasar a la Fase 5
-    public DataInitializer(RolRepository rolRepository) {
-        this.rolRepository = rolRepository;
-    }
+//     public DataInitializer(RolRepository rolRepository) {
+//     this.rolRepository = rolRepository;
+// } 
 
     // [FASE 5] Descomentar este constructor (y comentar el de arriba)
-    /*
+    
     public DataInitializer(
             RolRepository rolRepository,
             UsuarioRepository usuarioRepository,
@@ -38,7 +42,7 @@ public class DataInitializer implements CommandLineRunner {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
     }
-    */
+    
 
     @Override
     public void run(String... args) {
@@ -47,7 +51,7 @@ public class DataInitializer implements CommandLineRunner {
         Rol rolAdmin = crearRolSiNoExiste("ROLE_ADMIN");
 
         // [FASE 5] Descomentar este bloque para crear el usuario ADMIN de prueba
-        /*
+        
         if (!usuarioRepository.existsByCorreo("admin@tuproyecto.cl")) {
             Usuario admin = new Usuario(
                     "Administrador",
@@ -58,7 +62,7 @@ public class DataInitializer implements CommandLineRunner {
             admin.getRoles().add(rolAdmin);
             usuarioRepository.save(admin);
         }
-        */
+        
     }
 
     private Rol crearRolSiNoExiste(String nombre) {
